@@ -1,0 +1,26 @@
+# Data / generated features
+data*
+features*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Models / checkpoints
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+runs/
+
+# Logs
+*.log
+logs/

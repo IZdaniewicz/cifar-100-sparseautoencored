@@ -1,0 +1,2 @@
+from models.resnet18_model import Resnet18
+from models.model_registry import ModelRegistry

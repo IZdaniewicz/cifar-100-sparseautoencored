@@ -1,0 +1,1 @@
+RESNET18_CIFAR100_STATE_DICT = "C:/Users/Igor/Desktop/MAGISTERKA/cifar-100/data/resnet_fine_tuned_state_dict.pth"
