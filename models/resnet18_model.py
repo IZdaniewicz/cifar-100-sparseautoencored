@@ -1,3 +1,5 @@
+import os
+
 import torch
 from torch import nn as nn
 from torch.utils.data import DataLoader
@@ -9,11 +11,17 @@ class Resnet18(nn.Module):
                  pre_trained_state_dict: str = None,
                  device = "cuda"):
         super().__init__()
+        if device == "cuda" and not torch.cuda.is_available():
+            print("WARNING: CUDA was requested for Resnet18 but is not available. Falling back to CPU.")
+            device = "cpu"
         self.device = device
 
         self.model = None 
-        if(pre_trained_state_dict is None):
-            self.model = models.resnet18(weights = models.ResNet18_Weights.DEFAULT)
+        if(pre_trained_state_dict is None or not os.path.exists(str(pre_trained_state_dict))):
+            if pre_trained_state_dict is not None:
+                print(f"WARNING: ResNet checkpoint was not found: {pre_trained_state_dict}. Initializing random weights.")
+            weights = None
+            self.model = models.resnet18(weights=weights)
             self.model.fc = nn.Linear(self.model.fc.in_features, num_classes)
         else:
             self.model = models.resnet18(weights = None)
